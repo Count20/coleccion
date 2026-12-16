@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panel de reservas</title>
+<meta name="description" content="">
+<meta property="og:title" content="Panel de reservas">
+<meta property="og:description" content="">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../icono.png">
+</head>
+<body data-up="../">
+<header class="bar">
+  <a class="logo" href="../"><img src="../logo-simple.png" alt="Conde 0"> <small>Merkachusta</small></a>
+  <nav><a href="../catalogo/">Catálogo</a><a href="../como-funciona.html">Cómo reservar</a></nav>
+</header>
+<main>
+<section class="page admin">
+<h1>Panel de reservas</h1>
+<div id="login">
+  <p>Entra con tu correo: te llegará un enlace para iniciar sesión.</p>
+  <form id="lf"><input id="em" type="email" required placeholder="tu correo" autocomplete="email"><button class="btn">Enviar enlace</button></form>
+  <p id="lmsg" class="msg"></p>
+</div>
+<div id="panel" hidden>
+  <div class="abar"><span id="who"></span>
+    <select id="fs"><option value="activas">Activas</option><option value="todas">Todas</option><option value="vendida">Vendidas</option><option value="anulada">Anuladas</option></select>
+    <button id="reload" class="btn ghost">Actualizar</button><button id="out" class="btn ghost">Salir</button></div>
+  <p id="sum" class="msg"></p>
+  <div class="tbl"><table><thead><tr><th>Código</th><th>Producto</th><th>Precio</th><th>Nombre</th><th>Contacto</th><th>Hora</th><th>Estado</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <h2>Venta directa en el puesto</h2>
+  <p>Para marcar como vendido algo que se ha vendido sin reserva:</p>
+  <form id="sf"><input id="sq" list="itl" placeholder="Producto" required><datalist id="itl"></datalist><button class="btn">Marcar vendido</button></form>
+  <p id="smsg" class="msg"></p>
+</div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../admin.js"></script>
+
+</main>
+<footer class="foot">
+  <p>Material de segunda mano de una colección particular. Se paga y se recoge en el puesto del <b>Merkachusta</b> (El Gallinero), <span class="cfg-fecha">el día de la feria</span>.</p>
+  <p>Las fotos marcadas como «Foto real» son del material en venta; el resto son imágenes oficiales de referencia. El estado real es el que indica cada ficha.</p>
+  <p><a href="../como-funciona.html">Cómo reservar</a> · <a href="../privacidad.html">Privacidad</a> · <a class="cfg-wa" href="#" target="_blank" rel="noopener">Instagram</a></p>
+  <p class="tm">Warhammer, Citadel y Games Workshop son marcas de Games Workshop Ltd. Esta web no está afiliada a Games Workshop.</p>
+</footer>
+<script src="../config.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
