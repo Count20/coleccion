@@ -204,7 +204,8 @@
     function renderDone(code, name) {
       var txt = 'Hola, soy ' + name + '. He reservado «' + title + '» (' + price + ' €) con el código ' + code + '. ' + location.href;
       box.innerHTML = '<h3>Reserva hecha</h3><p class="ok">Tu código: <span class="code">' + esc(code) + '</span></p>' +
-        '<p>Recógelo y págalo en el puesto ' + esc(C.fecha || 'el día de la feria') + ', antes de las ' + esc(C.hasta || '12:00') + '. Te he enviado un correo con los datos (mira también en spam).</p>' +
+        '<p>Recógelo y págalo en el puesto ' + esc(C.fecha || 'el día de la feria') + ', antes de las ' + esc(C.hasta || '12:00') + '. Te he enviado un correo con los datos.</p>' +
+        '<p class="spam"><b>¿No te llega el correo?</b> Mira en la carpeta de <b>spam</b> o «Promociones» y márcalo como «No es spam». Si en 10 minutos no lo tienes, escríbeme por Instagram con tu código: la reserva está guardada igualmente.</p>' +
         '<p class="small">Si cambias de idea, responde a ese correo o escríbeme por Instagram y la libero.</p>' + waBtn(txt, 'Escribir por Instagram');
     }
     function renderTaken(estado) {
@@ -216,7 +217,7 @@
     function renderForm() {
       box.innerHTML = '<h3>Resérvalo gratis</h3><p class="small">Sin pagar nada ahora: lo pagas al recogerlo en el puesto ' + esc(C.fecha || '') + '.</p>' +
         '<form novalidate><label>Nombre o apodo<input name="n" autocomplete="given-name" maxlength="60" required></label>' +
-        '<label>Email<input name="e" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" maxlength="120" required></label>' +
+        '<label>Email<input name="e" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" maxlength="120" required><small class="hint">Te llegará la confirmación. Si no la ves, mira en spam.</small></label>' +
         '<label>Móvil (opcional)<input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000"></label>' +
         '<label class="ck"><input type="checkbox" name="c" required><span>Acepto que se guarden mi nombre, email y móvil solo para gestionar esta reserva, según la <a href="' + UP + 'privacidad.html" target="_blank">política de privacidad</a>. Se borran tras la feria.</span></label>' +
         '<button class="btn">Reservar con mi email</button><p class="err" hidden></p></form>' +

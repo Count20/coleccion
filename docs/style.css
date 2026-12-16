@@ -245,3 +245,6 @@ a.chip:hover{border-color:var(--red)}
 @media (min-width:761px){ .tipos .ctiles{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))} }
 .ci img.sym{width:46%;height:auto;opacity:.55;padding:0}
 @media (min-width:761px){ .tipos .ctiles{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))} }
+
+.res .spam,.spam{background:rgba(214,162,58,.12);border-left:3px solid #d6a23a;padding:10px 12px;margin:12px 0;font-size:15px;line-height:1.4}
+label small.hint{display:block;font-size:12px;opacity:.7;margin-top:4px;font-weight:400;letter-spacing:0;text-transform:none}
