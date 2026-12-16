@@ -21,7 +21,7 @@
   function rpc(name, args) {
     return fetch(C.supabaseUrl.replace(/\/$/, '') + '/rest/v1/rpc/' + name, {
       method: 'POST',
-      headers: { 'apikey': C.supabaseKey, 'Authorization': 'Bearer ' + C.supabaseKey, 'Content-Type': 'application/json' },
+      headers: Object.assign({ 'apikey': C.supabaseKey, 'Content-Type': 'application/json' }, /^eyJ/.test(C.supabaseKey) ? { 'Authorization': 'Bearer ' + C.supabaseKey } : {}),
       body: JSON.stringify(args || {})
     }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   }
