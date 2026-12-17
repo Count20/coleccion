@@ -248,3 +248,9 @@ a.chip:hover{border-color:var(--red)}
 
 .res .spam,.spam{background:rgba(214,162,58,.12);border-left:3px solid #d6a23a;padding:10px 12px;margin:12px 0;font-size:15px;line-height:1.4}
 label small.hint{display:block;font-size:12px;opacity:.7;margin-top:4px;font-weight:400;letter-spacing:0;text-transform:none}
+
+/* ficha: info y contenido antes de la reserva (17-dic) */
+.prod .info .details{margin:6px 0 0;max-width:none;padding:0}
+.prod .info .details .manifest ul{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.prod .info .res{margin-top:8px}
+@media (min-width:761px){ .prod .gal{position:sticky;top:76px} }
