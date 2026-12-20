@@ -195,7 +195,7 @@
     });
 
     var box = $('#res');
-    var msgAsk = 'Hola, me interesa «' + title + '» (' + price + ' €) de la colección del Merkachusta. ' + location.href;
+    var msgAsk = 'Hola, me interesa «' + title + '» (' + price + ' €) de la colección de Conde 0. ' + location.href;
     function waBtn(text, label) {
       var l = waLink(text);
       return l ? '<a class="btn wa" target="_blank" rel="noopener" href="' + l + '" data-msg="' + esc(text) + '">' + label + '</a><p class="small">Al pulsar se copia el mensaje: pégalo en el chat de Instagram.</p>' : '';
@@ -204,7 +204,7 @@
     function renderDone(code, name) {
       var txt = 'Hola, soy ' + name + '. He reservado «' + title + '» (' + price + ' €) con el código ' + code + '. ' + location.href;
       box.innerHTML = '<h3>Reserva hecha</h3><p class="ok">Tu código: <span class="code">' + esc(code) + '</span></p>' +
-        '<p>Recógelo y págalo en el puesto ' + esc(C.fecha || 'el día de la feria') + ', antes de las ' + esc(C.hasta || '12:00') + '. Te he enviado un correo con los datos.</p>' +
+        '<p>Te escribo para acordar el pago y la entrega (en mano o por envío). Te he enviado un correo con los datos.</p>' +
         '<p class="spam"><b>¿No te llega el correo?</b> Mira en la carpeta de <b>spam</b> o «Promociones» y márcalo como «No es spam». Si en 10 minutos no lo tienes, escríbeme por Instagram con tu código: la reserva está guardada igualmente.</p>' +
         '<p class="small">Si cambias de idea, responde a ese correo o escríbeme por Instagram y la libero.</p>' + waBtn(txt, 'Escribir por Instagram');
     }
@@ -215,13 +215,13 @@
       var b = $('.info .stb'); b.textContent = LABEL[estado]; b.className = 'stb badge ' + estado; b.hidden = false;
     }
     function renderForm() {
-      box.innerHTML = '<h3>Resérvalo gratis</h3><p class="small">Sin pagar nada ahora: lo pagas al recogerlo en el puesto ' + esc(C.fecha || '') + '.</p>' +
+      box.innerHTML = '<h3>Resérvalo gratis</h3><p class="small">Sin pagar nada ahora: después acordamos el pago y la entrega.</p>' +
         '<form novalidate><label>Nombre o apodo<input name="n" autocomplete="given-name" maxlength="60" required></label>' +
         '<label>Email<input name="e" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" maxlength="120" required><small class="hint">Te llegará la confirmación. Si no la ves, mira en spam.</small></label>' +
         '<label>Móvil (opcional)<input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000"></label>' +
-        '<label class="ck"><input type="checkbox" name="c" required><span>Acepto que se guarden mi nombre, email y móvil solo para gestionar esta reserva, según la <a href="' + UP + 'privacidad.html" target="_blank">política de privacidad</a>. Se borran tras la feria.</span></label>' +
+        '<label class="ck"><input type="checkbox" name="c" required><span>Acepto que se guarden mi nombre, email y móvil solo para gestionar esta reserva, según la <a href="' + UP + 'privacidad.html" target="_blank">política de privacidad</a>. Se borran al cerrar la venta.</span></label>' +
         '<button class="btn">Reservar con mi email</button><p class="err" hidden></p></form>' +
-        '<p class="small">También puedes preguntar antes: ' + (C.instagram ? '<a target="_blank" rel="noopener" href="' + waLink() + '" data-msg="' + esc(msgAsk) + '">escríbeme por Instagram</a>' : 'pregunta en el puesto') + '.</p>';
+        '<p class="small">También puedes preguntar antes: ' + (C.instagram ? '<a target="_blank" rel="noopener" href="' + waLink() + '" data-msg="' + esc(msgAsk) + '">escríbeme por Instagram</a>' : 'pregúntame') + '.</p>';
       var f = $('form', box), err = $('.err', f), btn = $('button', f);
       f.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -248,7 +248,7 @@
             reservado: 'Vaya, alguien lo acaba de reservar.', movil: 'Ese móvil no parece válido. Usa un móvil español (6xx o 7xx) o pon el prefijo internacional.',
             nombre: 'Escribe tu nombre.', consentimiento: 'Necesito tu permiso para guardar tus datos.', email: 'Ese email no parece válido.',
             limite: 'Ya tienes ' + (r.max || 2) + ' reservas activas con este email. Escríbeme por Instagram si quieres más.',
-            cerrado: 'Las reservas están cerradas. Puedes comprarlo directamente en el puesto si sigue disponible.',
+            cerrado: 'Las reservas están cerradas. Escríbeme por Instagram si sigue disponible.',
             saturado: 'Hay muchas reservas ahora mismo. Prueba en unos minutos.', producto: 'No encuentro este producto.'
           };
           if (r.error === 'reservado') return renderTaken('reservado');
@@ -263,8 +263,8 @@
     if (!HAS_DB && C.demo) {
       renderForm();
     } else if (!HAS_DB) {
-      box.innerHTML = '<h3>¿Lo quieres?</h3><p>Escríbeme por Instagram y te lo guardo hasta la feria.</p>' +
-        (waBtn(msgAsk, 'Reservar por Instagram') || '<p class="small">Pregunta en el puesto.</p>');
+      box.innerHTML = '<h3>¿Lo quieres?</h3><p>Escríbeme por Instagram y te lo guardo.</p>' +
+        (waBtn(msgAsk, 'Reservar por Instagram') || '');
     } else if (mine[id]) {
       renderDone(mine[id].code, mine[id].name);
       loadStatus().then(function (m) { if (m && m[id] && m[id].estado === 'disponible') { delete mine[id]; try { localStorage.setItem('reservas', JSON.stringify(mine)); } catch (e) {} renderForm(); } });
